@@ -6,8 +6,8 @@ categories:
     - mobily
     - programming
     - Github
-tags:
     - n900
+tags:
     - postmarketOS
     - Python
 thumbnail: https://i.redd.it/0bcyeg2yly1f1.jpeg

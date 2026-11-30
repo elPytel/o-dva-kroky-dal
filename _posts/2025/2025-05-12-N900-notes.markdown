@@ -5,8 +5,8 @@ date:   2025-05-12 15:11:11 +0200
 categories: 
     - mobily
     - Github
-tags:
     - n900
+tags:
 thumbnail: https://github.com/elPytel/nokia-n900-notes/blob/main/assets/91lsz9ZdF7L._AC_SL1500_.jpg?raw=true
 ---
 
