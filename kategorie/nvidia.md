@@ -1,7 +1,7 @@
 ---
 layout: category
-title: "NVIDIA"
-category: "NVIDIA"
+title: "nvidia"
+category: "nvidia"
 permalink: /kategorie/nvidia/
 ---
 
