@@ -1,7 +1,7 @@
 ---
 layout: category
-title: "cpu"
-category: "cpu"
+title: "CPU"
+category: "CPU"
 permalink: /kategorie/cpu/
 ---
 

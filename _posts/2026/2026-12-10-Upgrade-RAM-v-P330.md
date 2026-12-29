@@ -5,8 +5,8 @@ author: "Jarda"
 description: Upgrade za 1540 Kč, RAM z druhé ruky na Aukru.
 categories: 
     - pc
-tags: 
     - RAM
+tags: 
     - P330
 thumbnail: /assets/pc/p330/P330.avif
 ---
@@ -55,5 +55,7 @@ sudo reboot
 | Intel 660P 1TB NVMe (vlastní) | 1 200 Kč |
 | Crucial 16 GB DDR4 2400 MHz | 1 540 Kč |
 | Crucial 16 GB DDR4 3200 MHz (vlastní) | 1 500 Kč |
+| PCIe riser  | 300 Kč |
+| Radeon Pro WX 4100 | 700 Kč |
 
-Celková cena počítače: **11 340 Kč**
+Celková cena počítače: **12 340 Kč**

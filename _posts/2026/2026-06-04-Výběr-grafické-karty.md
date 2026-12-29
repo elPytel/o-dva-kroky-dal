@@ -4,12 +4,15 @@ title:  "Výběr grafické karty"
 author: "Jarda"
 description: Výběr vhodné grafické karty pro Lenovo ThinkCentre M920Q Tiny
 categories: 
+    - GPU
     - NVIDIA
+    - AMD
     - Intel
 tags: 
     - RTX
     - GTX 1050
     - GTX 1650
+    - Radeon
     - Arc
 thumbnail: /assets/pc/Nvidia T400.webp
 ---
@@ -37,9 +40,11 @@ Počítač má jeden half-height PCIe slot, takže je potřeba hledat grafické 
   - [NVIDIA RTX 4060 Low Profile](#nvidia-rtx-4060-low-profile)
   - [NVIDIA RTX 5060 Low Profile](#nvidia-rtx-5060-low-profile)
 - [AMD](#amd)
+  - [AMD Radeon Pro WX 4100 Low Profile](#amd-radeon-pro-wx-4100-low-profile)
   - [AMD Radeon RX 6400 Low Profile](#amd-radeon-rx-6400-low-profile)
 - [Intel](#intel)
   - [Intel Arc A310 Low Profile](#intel-arc-a310-low-profile)
+- [Srovnání Radeon Pro WX 4100 s GTX 1050 Ti a RX 6400](#srovnání-radeon-pro-wx-4100-s-gtx-1050-ti-a-rx-6400)
 - [Pár slov závěrem](#pár-slov-závěrem)
   - [Zdroje:](#zdroje)
 
@@ -232,6 +237,22 @@ Half-height dvou slotová grafická karta. Do počítače Lenovo ThinkCentre M92
 
 # AMD
 
+## AMD Radeon Pro WX 4100 Low Profile
+
+Je to profesionální karta z konce roku 2016 pro kompaktní pracovní stanice. Utáhne 4K i FHD monitor najednou a nepotřebuje přídavné napájení.
+
+![]({{ site.baseurl }}/assets/pc/Radeon Pro WX4100.jpg)
+*AMD Radeon Pro WX 4100*
+
+| Parametr | hodnota |
+| --- | --- |
+| Cena | 700 Kč (bazar) |
+| TDP | 50 W |
+| Paměť | 4 GB GDDR5 |
+| PCIE | 3.0 x8 |
+| Stream procesorů | 1024 |
+| Architektura | Polaris |
+
 ## AMD Radeon RX 6400 Low Profile
 
 Tohle je přímý konkurent pro GTX 1650 a Intel Arc A310. Je to nejlevnější moderní LP karta od AMD.
@@ -265,6 +286,25 @@ Grafická karta SPARKLE Intel Arc A310 ECO s 4GB operační pamětí GDDR6 nabí
 | PCIE | 4.0 x4 |
 
 Pro domácí server na streamování je to skrytý klenot. Má v sobě kodér QuickSync s podporou AV1, což je pro streamování videa naprosto špičková záležitost s nízkým datovým tokem. Na indie hry výkon stačí.
+
+# Srovnání Radeon Pro WX 4100 s GTX 1050 Ti a RX 6400
+
+| Parametr | WX 4100 | GTX 1050 Ti | RX 6400 |
+| --- | --- | --- | --- |
+| Architektura | Polaris (2016) | Pascal (2016) | RDNA 2 (2022) |
+| Výpočetní jednotky | 1024 SP | 768 CUDA | 768 SP |
+| Paměť | 4 GB GDDR5 | 4 GB GDDR5 | 4 GB GDDR6 |
+| TDP | 50 W | 75 W | 53 W |
+| PCIE | 3.0 x8 | 3.0 x16 | 4.0 x4 |
+| Hardwarový kodér videa | ano | ano | ne |
+| Výstupy | 4× Mini DP | podle výrobce | podle výrobce |
+| PassMark G3D (orientačně) | ~3 700 | ~6 300 | ~7 600 |
+
+Hodnoty PassMark jsou z [AskGeek](https://askgeek.io/en/gpus/vs/AMD_AMD-Radeon-RX-6400-vs-AMD_Radeon-Pro-WX-4100) a [VideoCardBenchmark](https://www.videocardbenchmark.net/compare/Radeon-RX-6400-vs-GeForce-GTX-1050-Ti/4536vs3595), různé testy a hry se mohou lišit.
+
+* **Výkon:** WX 4100 je z trojice nejslabší. GTX 1050 Ti má v tomto testu zhruba o 70 % víc a RX 6400 asi dvojnásobek.
+* **Počet jednotek:** WX 4100 jich má nejvíc, a přesto prohrává. Stejně jako u CUDA jader se čísla mezi architekturami nedají přímo porovnávat.
+* **Slot v P330:** RX 6400 má jen 4 linky PCIe, takže na PCIe 3.0 o část výkonu přijde.
 
 # Pár slov závěrem
 

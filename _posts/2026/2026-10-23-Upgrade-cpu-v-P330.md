@@ -4,11 +4,11 @@ title:  "Upgrade cpu v P330"
 author: "Jarda"
 description: Z i5-8500 na i7-8700 za pár set korun
 categories: 
-    - Lenovo
     - pc
+    - CPU
+    - Lenovo
 tags:  
     - P330
-    - cpu
     - i5
     - i7
 thumbnail: /assets/pc/p330/i7-8700.png

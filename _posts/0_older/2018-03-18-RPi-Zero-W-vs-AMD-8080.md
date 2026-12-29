@@ -5,9 +5,10 @@ author: "Jarda"
 description: Srovnání RPi Zero W a AMD 8080
 categories: 
     - pc
+    - CPU
+    - AMD
 tags: 
     - Raspberry Pi
-    - AMD
     - AMD 8080
 thumbnail: /assets/RPi/RPi_Zero_04.jpg
 ---

@@ -5,6 +5,7 @@ author: "Jarda"
 description: Úlovek do sbírky historických počítačů
 categories: 
     - pc
+    - CPU
 tags: 
     - Intel
     - Pentium III
