@@ -50,11 +50,16 @@ Vytvořte skript (jako `root`):
 
 ```bash
 #!/bin/bash
-FAN=${FAN:-3}   # číslo konektoru (pwmN) větráku před disky
+FAN=${FAN:-3}     # číslo konektoru (pwmN) větráku před disky
+HYST=${HYST:-2}   # o kolik musí teplota klesnout navíc, než se ubere
 
 H=$(dirname "$(grep -l nct6793 /sys/class/hwmon/hwmon*/name)")
 PWM="$H/pwm$FAN"
 ORIG=$(cat "${PWM}_enable")
+
+drives="/dev/sd?"
+val=0
+
 trap 'echo "$ORIG" > "${PWM}_enable"' EXIT
 trap 'exit 0' TERM INT
 echo 1 > "${PWM}_enable"
@@ -66,19 +71,33 @@ function get_max_temp() { # drives
     done | sort -n | tail -1
 }
 
-drives="/dev/sd?"
+function get_speed() { # temp
+    local t=$1
+    if   [ "$t" -ge 45 ]; then echo 240
+    elif [ "$t" -ge 43 ]; then echo 210
+    elif [ "$t" -ge 40 ]; then echo 180
+    elif [ "$t" -ge 36 ]; then echo 150
+    else echo 100
+    fi
+}
 
 while true; do
-  max=$(get_max_temp "$drives" | awk '{print $1}')
-  if   [ -z "$max" ];     then val=255
-  elif [ "$max" -ge 45 ]; then val=240
-  elif [ "$max" -ge 40 ]; then val=210
-  elif [ "$max" -ge 36 ]; then val=150
-  else val=100
-  fi
-  echo "$val" > "$PWM"
-  sleep 60 & wait $!
+    max=$(get_max_temp "$drives" | awk '{print $1}')
+    if [ -z "$max" ]; then
+        val=255
+    else
+        up=$(get_speed "$max")
+        down=$(get_speed $((max + HYST)))
+        if   [ "$up" -gt "$val" ];   then val=$up
+        elif [ "$down" -lt "$val" ]; then val=$down
+        fi
+    fi
+    echo "$val" > "$PWM"
+    sleep 60 & wait $!
 done
+
+exit 1 # failed
+#END
 ```
 
 ```bash
@@ -119,7 +138,7 @@ Při současných 44 °C poběží naplno. Jestli chceš tišší chod, posuň h
 ### Čím se script řídí?
 
 ```bash
-for d in /dev/sd? /dev/nvme?n1; do 
+for d in /dev/sd?; do 
     smartctl -A $d | awk -v d=$d '$1==190{a=$10} $1==194{b=$10} /^Temperature:/{c=$2} END{t=b!=""?b:(a!=""?a:c); if(t!="") print t, d}'; 
-done | sort -n | tail -1
+done
 ```
