@@ -14,6 +14,7 @@ thumbnail: /assets/Proxmox_logo.png
   - [Zrušení Fast Boot](#zrušení-fast-boot)
   - [Uvolnění disků](#uvolnění-disků)
 - [Proxmox](#proxmox)
+  - [Disky v serveru](#disky-v-serveru)
   - [Rozdělení disků](#rozdělení-disků)
   - [Instalace Proxmoxu](#instalace-proxmoxu)
     - [Vytváření nového instalačního media](#vytváření-nového-instalačního-media)
@@ -46,14 +47,14 @@ Get-PhysicalDisk | Format-Table FriendlyName, MediaType, CanPool, Size -AutoSize
 FriendlyName                 MediaType CanPool          Size
 ------------                 --------- -------          ----
 Samsung SSD 970 EVO Plus 1TB SSD         False 1000204886016
-TOSHIBA MQ01ABD100           HDD         False 1000204886016
 NVMe INTEL SSDPEKNW010T8     SSD         False 1024209543168
+NVMe INTEL MEMPEK1W032GA     SSD         False   29260513280
+HFS128G39TND-N210A           SSD         False  128035676160
+TOSHIBA MQ01ABD100           HDD         False 1000204886016
+TOSHIBA MQ04ABF100           HDD         False 1000204886016
 HUA723030ALA640              HDD         False 3000592982016
 ST33000651AS                 HDD         False 3000592982016
-NVMe INTEL MEMPEK1W032GA     SSD         False   29260513280
 ST3000VX015-3CV10G           HDD         False 3000592982016
-HFS128G39TND-N210A           SSD         False  128035676160
-TOSHIBA MQ04ABF100           HDD         False 1000204886016
 ```
 
 Veškerá data z disků, která jsem si chtěl zachovat jsem zálohoval na externí disk. Následně jsem všechny 3TB disky vymazal.
@@ -61,6 +62,20 @@ Veškerá data z disků, která jsem si chtěl zachovat jsem zálohoval na exter
 1TB disky s filmama jsem nechal naformátované jak NTFS. V Proxmoxu je připojím přes MergeFS, takže se mi budou chovat jako jeden velký adresář o velikosti 2TB. Rozdílné řízení prvá Linux vs Windows vyřeším později.
 
 # Proxmox
+
+## Disky v serveru
+
+| Disk | Model | Uvedení na trh | Hodiny provozu |
+| --- | --- | --- | ---: |
+| sdf | Seagate Barracuda XT 3 TB | březen 2011 | 7 408 |
+| sdc | HGST Ultrastar 7K3000 3 TB | leden 2011 | 1 417 |
+| sdd | Toshiba MQ01ABD100 | srpen 2011 | 20 905 |
+| nvme0n1 | Intel Optane Memory 32 GB | asi 2017 | 7 070 |
+| sdb | Intel SSD 545s 256 GB | kolem poloviny 2017 | 20 191 |
+| sda | Toshiba MQ04ABF100 | září 2017 | 10 869 |
+| nvme1n1 | Intel 660p 1 TB | 3. čtvrtletí 2018 | 17 432 |
+| nvme2n1 | Samsung 970 EVO Plus 1 TB | leden 2019 | 4 008 |
+| sde | Seagate SkyHawk 3 TB | nejpozději 2021 | 17 900 |
 
 ## Rozdělení disků
 
